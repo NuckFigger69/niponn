@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MinnaQuest JLPT N5 — Belajar Bahasa Jepang (Minna no Nihongo I)</title>
+  <style>
+    :root {
+      --bg: #0b0e0c;
+      --surface: #141916;
+      --surface-2: #1c231e;
+      --border: #2a352d;
+      --text: #eef4ef;
+      --muted: #98a89d;
+      --green: #16a34a;
+      --green-bright: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid #18201b;
+      border-right: 1px solid #18201b;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 14, 12, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.3px;
+    }
+    .badge-n5 {
+      background: var(--green-soft);
+      color: var(--green-bright);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+    }
+    .pill.xp { color: var(--amber); }
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-primary {
+      background: var(--green);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--green-bright); color: #06210f; }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 10px;
+      width: auto;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+    .main-content {
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .chapter-banner {
+      background: linear-gradient(135deg, #132319 0%, #141916 100%);
+      border: 1px solid #264230;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .chapter-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--green-bright);
+      font-weight: 800;
+    }
+    .chapter-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 2px;
+      line-height: 1.8;
+    }
+    .chapter-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.8;
+    }
+    .chapter-chip {
+      background: var(--green);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    .chapter-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .ch-pill-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ch-pill-btn.active {
+      background: var(--green-soft);
+      border-color: var(--green-bright);
+      color: var(--green-bright);
+    }
+    .selected-node-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .node-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tag.new {
+      background: var(--green-soft);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: var(--green-bright);
+    }
+    .tag.srs {
+      background: var(--blue-soft);
+      border-color: rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+    }
+    .tag.read {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+    }
+    .path-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .path-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .zone-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      width: 100%;
+    }
+    .zone-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .zone-btn.active {
+      background: var(--green-soft);
+      border-color: var(--green-bright);
+      color: var(--green-bright);
+    }
+    .node-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+    }
+    .node-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 3px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .node-btn:hover { transform: scale(1.06); }
+    .node-btn.done {
+      background: rgba(22, 163, 74, 0.22);
+      border-color: var(--green-bright);
+      color: #bbf7d0;
+    }
+    .node-btn.current {
+      background: var(--green);
+      border-color: #86efac;
+      color: #ffffff;
+      box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.22);
+    }
+    .node-btn.selected {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+    .node-btn.test-node {
+      border-style: dashed;
+      border-color: var(--amber);
+    }
+    .node-btn.test-node.current {
+      border-style: solid;
+      background: #b45309;
+      border-color: #fcd34d;
+      box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.24);
+    }
+    .node-label-side {
+      min-width: 112px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .avatar-box {
+      min-width: 94px;
+      background: var(--surface-2);
+      border: 1px solid var(--green-bright);
+      border-radius: 14px;
+      padding: 6px 10px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green-bright);
+    }
+    .avatar-sprite {
+      font-size: 22px;
+      line-height: 1.2;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 84vh;
+      background: var(--surface);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      border: 1px solid var(--border);
+      padding: 18px 16px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chapter-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+    }
+    .chapter-item:hover { border-color: var(--green-bright); }
+    .chapter-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      color: var(--green-bright);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .stage-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--green-bright);
+      transition: width 0.25s ease;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .jp-hero {
+      font-size: 32px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.9;
+      letter-spacing: 0.4px;
+    }
+    .kana-sub {
+      text-align: center;
+      font-size: 16px;
+      color: var(--green-bright);
+      font-weight: 600;
+      line-height: 1.8;
+    }
+    .meaning-box {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .example-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+    .mc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .mc-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      text-align: left;
+      line-height: 1.8;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .mc-btn:hover:not(:disabled) {
+      border-color: var(--green-bright);
+      background: var(--surface-2);
+    }
+    .mc-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green-bright);
+      color: #bbf7d0;
+    }
+    .mc-btn.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #fecaca;
+    }
+    .feedback-banner {
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border: 1px solid var(--border);
+    }
+    .feedback-banner.ok {
+      background: rgba(22, 163, 74, 0.14);
+      border-color: var(--green-bright);
+    }
+    .feedback-banner.bad {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: var(--red);
+    }
+    .reading-passage {
+      font-size: 18px;
+      line-height: 2.2;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    ruby {
+      ruby-position: over;
+    }
+    ruby rt {
+      font-size: 11px;
+      color: var(--green-bright);
+      font-weight: 600;
+      user-select: none;
+    }
+    .score-ring {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 8px solid var(--green-bright);
+      background: var(--green-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span>MinnaQuest</span>
+        <span class="badge-n5">JLPT N5</span>
+      </div>
+      <div class="stats-row">
+        <span class="pill xp">⚡ <span id="xpVal">0</span> XP</span>
+        <span class="pill">🔥 <span id="streakVal">0</span></span>
+        <button class="btn-ghost" id="resetBtn" title="Reset progres ke 0">Reset 0</button>
+      </div>
+    </header>
+
+    <main class="main-content" id="appRoot">
+      <div class="card">Memuat MinnaQuest JLPT N5...</div>
+    </main>
+  </div>
+
+  <!-- Modal Pilih Bab 1–25 -->
+  <div class="modal-backdrop" id="chapterModal">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h3>Pilih Bab (Bab 1–25 • 25 Pos/Bab)</h3>
+        <button class="btn-ghost" id="closeModalBtn">Tutup</button>
+      </div>
+      <p class="muted">25 Bab × 25 Pos/Tes dengan bank ~825 kosakata N5 (動詞, 名詞, い形容詞, な形容詞), 14 soal pilihan ganda/sesi, latihan partikel intensif, &amp; Daily Reading.</p>
+      <div id="chapterListContainer" style="display:flex; flex-direction:column; gap:8px; margin-top:4px;"></div>
+    </div>
+  </div>
+
+  <!-- Modal Teks Bacaan saat Reading Quiz -->
+  <div class="modal-backdrop" id="passageModal">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>Teks Bacaan (Passage)</h3>
+        <button class="btn-ghost" id="closePassageBtn">Tutup</button>
+      </div>
+      <div id="passageModalBody" class="reading-passage"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "minnaquest_n5_v4_825vocab";
+      const NODES_PER_CHAPTER = 25;
+
+      // Efek suara Web Audio API yang halus & aman
+      const SoundFX = {
+        ctx: null,
+        getCtx() {
+          try {
+            if (!this.ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (AudioCtx) this.ctx = new AudioCtx();
+            }
+            if (this.ctx && this.ctx.state === "suspended") {
+              this.ctx.resume().catch(function () {});
+            }
+            return this.ctx;
+          } catch (e) {
+            return null;
+          }
+        },
+        tone(freq, dur, type) {
+          try {
+            const ctx = this.getCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type || "sine";
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + dur + 0.01);
+          } catch (e) {}
+        },
+        correct() {
+          this.tone(587.33, 0.08, "triangle");
+          setTimeout(() => this.tone(880, 0.14, "triangle"), 70);
+        },
+        wrong() {
+          this.tone(175, 0.18, "sawtooth");
+        },
+        complete() {
+          this.tone(523.25, 0.08, "triangle");
+          setTimeout(() => this.tone(659.25, 0.08, "triangle"), 75);
+          setTimeout(() => this.tone(783.99, 0.09, "triangle"), 150);
+          setTimeout(() => this.tone(1046.5, 0.18, "triangle"), 230);
+        }
+      };
+
+      // Kamus furigana hiragana untuk kanji (tanpa romaji)
+      const RUBY_DICT = {
+        "私": "<ruby>私<rt>わたし</rt></ruby>",
+        "先生": "<ruby>先生<rt>せんせい</rt></ruby>",
+        "学生": "<ruby>学生<rt>がくせい</rt></ruby>",
+        "会社員": "<ruby>会社員<rt>かいしゃいん</rt></ruby>",
+        "日本人": "<ruby>日本人<rt>にほんじん</rt></ruby>",
+        "日本語": "<ruby>日本語<rt>にほんご</rt></ruby>",
+        "英語": "<ruby>英語<rt>えいご</rt></ruby>",
+        "東京": "<ruby>東京<rt>とうきょう</rt></ruby>",
+        "京都": "<ruby>京都<rt>きょうと</rt></ruby>",
+        "大阪": "<ruby>大阪<rt>おおさか</rt></ruby>",
+        "富士山": "<ruby>富士山<rt>ふじさん</rt></ruby>",
+        "本": "<ruby>本<rt>ほん</rt></ruby>",
+        "辞書": "<ruby>辞書<rt>じしょ</rt></ruby>",
+        "雑誌": "<ruby>雑誌<rt>ざっし</rt></ruby>",
+        "新聞": "<ruby>新聞<rt>しんぶん</rt></ruby>",
+        "鞄": "<ruby>鞄<rt>かばん</rt></ruby>",
+        "時計": "<ruby>時計<rt>とけい</rt></ruby>",
+        "鍵": "<ruby>鍵<rt>かぎ</rt></ruby>",
+        "傘": "<ruby>傘<rt>かさ</rt></ruby>",
+        "教室": "<ruby>教室<rt>きょうしつ</rt></ruby>",
+        "食堂": "<ruby>食堂<rt>しょくどう</rt></ruby>",
+        "事務所": "<ruby>事務所<rt>じむしょ</rt></ruby>",
+        "会議室": "<ruby>会議室<rt>かいぎしつ</rt></ruby>",
+        "受付": "<ruby>受付<rt>うけつけ</rt></ruby>",
+        "部屋": "<ruby>部屋<rt>へや</rt></ruby>",
+        "家": "<ruby>家<rt>いえ</rt></ruby>",
+        "会社": "<ruby>会社<rt>かいしゃ</rt></ruby>",
+        "学校": "<ruby>学校<rt>がっこう</rt></ruby>",
+        "大学": "<ruby>大学<rt>だいがく</rt></ruby>",
+        "駅": "<ruby>駅<rt>えき</rt></ruby>",
+        "今": "<ruby>今<rt>いま</rt></ruby>",
+        "毎日": "<ruby>毎日<rt>まいにち</rt></ruby>",
+        "毎朝": "<ruby>毎朝<rt>まいあさ</rt></ruby>",
+        "毎晩": "<ruby>毎晩<rt>まいばん</rt></ruby>",
+        "昨日": "<ruby>昨日<rt>きのう</rt></ruby>",
+        "今日": "<ruby>今日<rt>きょう</rt></ruby>",
+        "明日": "<ruby>明日<rt>あした</rt></ruby>",
+        "朝": "<ruby>朝<rt>あさ</rt></ruby>",
+        "昼": "<ruby>昼<rt>ひる</rt></ruby>",
+        "夜": "<ruby>夜<rt>よる</rt></ruby>",
+        "時": "<ruby>時<rt>じ</rt></ruby>",
+        "時間": "<ruby>時間<rt>じかん</rt></ruby>",
+        "週": "<ruby>週<rt>しゅう</rt></ruby>",
+        "月": "<ruby>月<rt>つき</rt></ruby>",
+        "年": "<ruby>年<rt>とし</rt></ruby>",
+        "日曜日": "<ruby>日曜日<rt>にちようび</rt></ruby>",
+        "土曜日": "<ruby>土曜日<rt>どようび</rt></ruby>",
+        "来週": "<ruby>来週<rt>らいしゅう</rt></ruby>",
+        "来月": "<ruby>来月<rt>らいげつ</rt></ruby>",
+        "行きます": "<ruby>行<rt>い</rt></ruby>きます",
+        "行きました": "<ruby>行<rt>い</rt></ruby>きました",
+        "行く": "<ruby>行<rt>い</rt></ruby>く",
+        "行った": "<ruby>行<rt>い</rt></ruby>った",
+        "来ます": "<ruby>来<rt>き</rt></ruby>ます",
+        "帰ります": "<ruby>帰<rt>かえ</rt></ruby>ります",
+        "電車": "<ruby>電車<rt>でんしゃ</rt></ruby>",
+        "自転車": "<ruby>自転車<rt>じてんしゃ</rt></ruby>",
+        "飛行機": "<ruby>飛行機<rt>ひこうき</rt></ruby>",
+        "車": "<ruby>車<rt>くるま</rt></ruby>",
+        "歩いて": "<ruby>歩<rt>ある</rt></ruby>いて",
+        "食べます": "<ruby>食<rt>た</rt></ruby>べます",
+        "食べる": "<ruby>食<rt>た</rt></ruby>べる",
+        "飲みます": "<ruby>飲<rt>の</rt></ruby>みます",
+        "見ます": "<ruby>見<rt>み</rt></ruby>ます",
+        "見る": "<ruby>見<rt>み</rt></ruby>る",
+        "聞きます": "<ruby>聞<rt>き</rt></ruby>きます",
+        "読みます": "<ruby>読<rt>よ</rt></ruby>みます",
+        "読む": "<ruby>読<rt>よ</rt></ruby>む",
+        "書きます": "<ruby>書<rt>か</rt></ruby>きます",
+        "書く": "<ruby>書<rt>か</rt></ruby>く",
+        "買います": "<ruby>買<rt>か</rt></ruby>います",
+        "買った": "<ruby>買<rt>か</rt></ruby>った",
+        "会います": "<ruby>会<rt>あ</rt></ruby>います",
+        "映画": "<ruby>映画<rt>えいが</rt></ruby>",
+        "音楽": "<ruby>音楽<rt>おんがく</rt></ruby>",
+        "手紙": "<ruby>手紙<rt>てがみ</rt></ruby>",
+        "写真": "<ruby>写真<rt>しゃしん</rt></ruby>",
+        "買い物": "<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>",
+        "切ります": "<ruby>切<rt>き</rt></ruby>ります",
+        "送ります": "<ruby>送<rt>おく</rt></ruby>ります",
+        "貸します": "<ruby>貸<rt>か</rt></ruby>します",
+        "借ります": "<ruby>借<rt>か</rt></ruby>ります",
+        "教えます": "<ruby>教<rt>おし</rt></ruby>えます",
+        "習います": "<ruby>習<rt>なら</rt></ruby>います",
+        "切手": "<ruby>切手<rt>きって</rt></ruby>",
+        "紙": "<ruby>紙<rt>かみ</rt></ruby>",
+        "花": "<ruby>花<rt>はな</rt></ruby>",
+        "友達": "<ruby>友達<rt>ともだち</rt></ruby>",
+        "家族": "<ruby>家族<rt>かぞく</rt></ruby>",
+        "誕生日": "<ruby>誕生日<rt>たんじょうび</rt></ruby>",
+        "町": "<ruby>町<rt>まち</rt></ruby>",
+        "大きい": "<ruby>大<rt>おお</rt></ruby>きい",
+        "小さい": "<ruby>小<rt>ちい</rt></ruby>さい",
+        "新しい": "<ruby>新<rt>あたら</rt></ruby>しい",
+        "古い": "<ruby>古<rt>ふる</rt></ruby>い",
+        "高い": "<ruby>高<rt>たか</rt></ruby>い",
+        "安い": "<ruby>安<rt>やす</rt></ruby>い",
+        "暑い": "<ruby>暑<rt>あつ</rt></ruby>い",
+        "寒い": "<ruby>寒<rt>さむ</rt></ruby>い",
+        "難しい": "<ruby>難<rt>むずか</rt></ruby>しい",
+        "易しい": "<ruby>易<rt>やさ</rt></ruby>しい",
+        "忙しい": "<ruby>忙<rt>いそが</rt></ruby>しい",
+        "楽しい": "<ruby>楽<rt>たの</rt></ruby>しい",
+        "面白い": "<ruby>面白<rt>おもしろ</rt></ruby>い",
+        "静か": "<ruby>静<rt>しず</rt></ruby>か",
+        "好き": "<ruby>好<rt>す</rt></ruby>き",
+        "嫌い": "<ruby>嫌<rt>きらい</rt></ruby>",
+        "上手": "<ruby>上手<rt>じょうず</rt></ruby>",
+        "下手": "<ruby>下手<rt>へた</rt></ruby>",
+        "元気": "<ruby>元気<rt>げんき</rt></ruby>",
+        "暇": "<ruby>暇<rt>ひま</rt></ruby>",
+        "料理": "<ruby>料理<rt>りょうり</rt></ruby>",
+        "食べ物": "<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>",
+        "飲み物": "<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>",
+        "水": "<ruby>水<rt>みず</rt></ruby>",
+        "お茶": "<ruby>茶<rt>ちゃ</rt></ruby>",
+        "国": "<ruby>国<rt>くに</rt></ruby>",
+        "人": "<ruby>人<rt>ひと</rt></ruby>",
+        "子供": "<ruby>子供<rt>こども</rt></ruby>",
+        "上": "<ruby>上<rt>うえ</rt></ruby>",
+        "下": "<ruby>下<rt>した</rt></ruby>",
+        "前": "<ruby>前<rt>まえ</rt></ruby>",
+        "後ろ": "<ruby>後<rt>うし</rt></ruby>ろ",
+        "右": "<ruby>右<rt>みぎ</rt></ruby>",
+        "左": "<ruby>左<rt>ひだり</rt></ruby>",
+        "中": "<ruby>中<rt>なか</rt></ruby>",
+        "外": "<ruby>外<rt>そと</rt></ruby>",
+        "隣": "<ruby>隣<rt>となり</rt></ruby>",
+        "近く": "<ruby>近<rt>ちか</rt></ruby>く",
+        "銀行": "<ruby>銀行<rt>ぎんこう</rt></ruby>",
+        "郵便局": "<ruby>郵便局<rt>ゆうびんきょく</rt></ruby>",
+        "公園": "<ruby>公園<rt>こうえん</rt></ruby>",
+        "病院": "<ruby>病院<rt>びょういん</rt></ruby>",
+        "机": "<ruby>机<rt>つくえ</rt></ruby>",
+        "椅子": "<ruby>椅子<rt>いす</rt></ruby>",
+        "猫": "<ruby>猫<rt>ねこ</rt></ruby>",
+        "犬": "<ruby>犬<rt>いぬ</rt></ruby>",
+        "箱": "<ruby>箱<rt>はこ</rt></ruby>",
+        "財布": "<ruby>財布<rt>さいふ</rt></ruby>",
+        "夏": "<ruby>夏<rt>なつ</rt></ruby>",
+        "冬": "<ruby>冬<rt>ふゆ</rt></ruby>",
+        "一番": "<ruby>一番<rt>いちばん</rt></ruby>",
+        "遊びます": "<ruby>遊<rt>あそ</rt></ruby>びます",
+        "泳ぎます": "<ruby>泳<rt>およ</rt></ruby>ぎます",
+        "海": "<ruby>海<rt>うみ</rt></ruby>",
+        "山": "<ruby>山<rt>やま</rt></ruby>",
+        "休み": "<ruby>休<rt>やす</rt></ruby>み",
+        "付けます": "<ruby>付<rt>つ</rt></ruby>けます",
+        "消します": "<ruby>消<rt>け</rt></ruby>します",
+        "待ちます": "<ruby>待<rt>ま</rt></ruby>ちます",
+        "止めます": "<ruby>止<rt>と</rt></ruby>めます",
+        "電気": "<ruby>電気<rt>でんき</rt></ruby>",
+        "窓": "<ruby>窓<rt>まど</rt></ruby>",
+        "雨": "<ruby>雨<rt>あめ</rt></ruby>",
+        "作ります": "<ruby>作<rt>つく</rt></ruby>ります",
+        "乗ります": "<ruby>乗<rt>の</rt></ruby>ります",
+        "降ります": "<ruby>降<rt>お</rt></ruby>ります",
+        "浴びます": "<ruby>浴<rt>あ</rt></ruby>びます",
+        "顔": "<ruby>顔<rt>かお</rt></ruby>",
+        "洗います": "<ruby>洗<rt>あら</rt></ruby>います",
+        "仕事": "<ruby>仕事<rt>しごと</rt></ruby>",
+        "払います": "<ruby>払<rt>はら</rt></ruby>います",
+        "薬": "<ruby>薬<rt>くすり</rt></ruby>",
+        "宿題": "<ruby>宿題<rt>しゅくだい</rt></ruby>",
+        "運転します": "<ruby>運転<rt>うんてん</rt></ruby>します",
+        "漢字": "<ruby>漢字<rt>かんじ</rt></ruby>",
+        "趣味": "<ruby>趣味<rt>しゅみ</rt></ruby>",
+        "絵": "<ruby>絵<rt>え</rt></ruby>",
+        "登ります": "<ruby>登<rt>のぼ</rt></ruby>ります",
+        "泊まります": "<ruby>泊<rt>と</rt></ruby>まります",
+        "散歩します": "<ruby>散歩<rt>さんぽ</rt></ruby>",
+        "洗濯": "<ruby>洗濯<rt>せんたく</rt></ruby>",
+        "掃除": "<ruby>掃除<rt>そうじ</rt></ruby>",
+        "馬": "<ruby>馬<rt>うま</rt></ruby>",
+        "普通形": "<ruby>普通形<rt>ふつうけい</rt></ruby>",
+        "思います": "<ruby>思<rt>おも</rt></ruby>います",
+        "言います": "<ruby>言<rt>い</rt></ruby>います",
+        "天気": "<ruby>天気<rt>てんき</rt></ruby>",
+        "物": "<ruby>物<rt>もの</rt></ruby>",
+        "大切": "<ruby>大切<rt>たいせつ</rt></ruby>",
+        "渡ります": "<ruby>渡<rt>わた</rt></ruby>ります",
+        "回ります": "<ruby>回<rt>まわ</rt></ruby>ります",
+        "引きます": "<ruby>引<rt>ひ</rt></ruby>きます",
+        "押します": "<ruby>押<rt>お</rt></ruby>します",
+        "道": "<ruby>道<rt>みち</rt></ruby>",
+        "信号": "<ruby>信号<rt>しんごう</rt></ruby>",
+        "音": "<ruby>音<rt>おと</rt></ruby>",
+        "便利": "<ruby>便利<rt>べんり</rt></ruby>",
+        "手伝って": "<ruby>手伝<rt>てつだ</rt></ruby>って",
+        "妹": "<ruby>妹<rt>いもうと</rt></ruby>",
+        "荷物": "<ruby>荷物<rt>にもつ</rt></ruby>",
+        "田舎": "<ruby>田舎<rt>いなか</rt></ruby>",
+        "長い": "<ruby>長<rt>なが</rt></ruby>い",
+        "何": "<ruby>何<rt>なに</rt></ruby>",
+        "誰": "<ruby>誰<rt>だれ</rt></ruby>",
+        "広い": "<ruby>広<rt>ひろ</rt></ruby>い",
+        "狭い": "<ruby>狭<rt>せま</rt></ruby>い",
+        "早い": "<ruby>早<rt>はや</rt></ruby>い",
+        "遅い": "<ruby>遅<rt>おそ</rt></ruby>い",
+        "有名": "<ruby>有名<rt>ゆうめい</rt></ruby>",
+        "親切": "<ruby>親切<rt>しんせつ</rt></ruby>",
+        "開けます": "<ruby>開<rt>あ</rt></ruby>けます",
+        "閉めます": "<ruby>閉<rt>し</rt></ruby>めます",
+        "始めます": "<ruby>始<rt>はじ</rt></ruby>めます",
+        "終わります": "<ruby>終<rt>お</rt></ruby>わります",
+        "出ます": "<ruby>出<rt>で</rt></ruby>ます",
+        "入ります": "<ruby>入<rt>はい</rt></ruby>ります",
+        "住みます": "<ruby>住<rt>す</rt></ruby>みます",
+        "走ります": "<ruby>走<rt>はし</rt></ruby>ります",
+        "歩きます": "<ruby>歩<rt>ある</rt></ruby>きます",
+        "座ります": "<ruby>座<rt>すわ</rt></ruby>ります",
+        "立ちます": "<ruby>立<rt>た</rt></ruby>ちます",
+        "持ちます": "<ruby>持<rt>も</rt></ruby>ちます",
+        "直します": "<ruby>直<rt>なお</rt></ruby>します",
+        "調べます": "<ruby>調<rt>しら</rt></ruby>べます",
+        "考えます": "<ruby>考<rt>かんが</rt></ruby>えます",
+        "決めます": "<ruby>決<rt>き</rt></ruby>めます",
+        "練習します": "<ruby>練習<rt>れんしゅう</rt></ruby>します",
+        "歌います": "<ruby>歌<rt>うた</rt></ruby>います",
+        "踊ります": "<ruby>踊<rt>おど</rt></ruby>ります",
+        "置きます": "<ruby>置<rt>お</rt></ruby>きます",
+        "運びます": "<ruby>運<rt>はこ</rt></ruby>びます",
+        "選びます": "<ruby>選<rt>えら</rt></ruby>びます",
+        "手伝います": "<ruby>手伝<rt>てつだ</rt></ruby>います",
+        "忘れます": "<ruby>忘<rt>わす</rt></ruby>れます",
+        "覚えます": "<ruby>覚<rt>おぼ</rt></ruby>えます",
+        "答えます": "<ruby>答<rt>こた</rt></ruby>えます",
+        "調べます": "<ruby>調<rt>しら</rt></ruby>べます",
+        "晴れ": "<ruby>晴<rt>は</rt></ruby>れ",
+        "雪": "<ruby>雪<rt>ゆき</rt></ruby>",
+        "風": "<ruby>風<rt>かぜ</rt></ruby>",
+        "空": "<ruby>空<rt>そら</rt></ruby>",
+        "花見": "<ruby>花見<rt>はなみ</rt></ruby>",
+        "祭り": "<ruby>祭<rt>まつ</rt></ruby>り",
+        "魚": "<ruby>魚<rt>さかな</rt></ruby>",
+        "肉": "<ruby>肉<rt>にく</rt></ruby>",
+        "野菜": "<ruby>野菜<rt>やさい</rt></ruby>",
+        "果物": "<ruby>果物<rt>くだもの</rt></ruby>",
+        "卵": "<ruby>卵<rt>たまご</rt></ruby>",
+        "牛乳": "<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby>",
+        "砂糖": "<ruby>砂糖<rt>さとう</rt></ruby>",
+        "塩": "<ruby>塩<rt>しお</rt></ruby>",
+        "箸": "<ruby>箸<rt>はし</rt></ruby>",
+        "皿": "<ruby>皿<rt>さら</rt></ruby>",
+        "靴": "<ruby>靴<rt>くつ</rt></ruby>",
+        "帽子": "<ruby>帽子<rt>ぼうし</rt></ruby>",
+        "眼鏡": "<ruby>眼鏡<rt>めがね</rt></ruby>",
+        "兄": "<ruby>兄<rt>あに</rt></ruby>",
+        "姉": "<ruby>姉<rt>あね</rt></ruby>",
+        "弟": "<ruby>弟<rt>おとうと</rt></ruby>",
+        "母": "<ruby>母<rt>はは</rt></ruby>",
+        "父": "<ruby>父<rt>ちち</rt></ruby>",
+        "医者": "<ruby>医者<rt>いしゃ</rt></ruby>",
+        "銀行員": "<ruby>銀行員<rt>ぎんこういん</rt></ruby>",
+        "研究者": "<ruby>研究者<rt>けんきゅうしゃ</rt></ruby>",
+        "色": "<ruby>色<rt>いろ</rt></ruby>",
+        "赤い": "<ruby>赤<rt>あか</rt></ruby>い",
+        "青い": "<ruby>青<rt>あお</rt></ruby>い",
+        "白い": "<ruby>白<rt>しろ</rt></ruby>い",
+        "黒い": "<ruby>黒<rt>くろ</rt></ruby>い",
+        "黄色い": "<ruby>黄色<rt>きいろ</rt></ruby>い",
+        "明るい": "<ruby>明<rt>あか</rt></ruby>るい",
+        "暗い": "<ruby>暗<rt>くら</rt></ruby>い",
+        "暖かい": "<ruby>暖<rt>あたた</rt></ruby>かい",
+        "涼しい": "<ruby>涼<rt>すず</rt></ruby>しい",
+        "重い": "<ruby>重<rt>おも</rt></ruby>い",
+        "軽い": "<ruby>軽<rt>かる</rt></ruby>い",
+        "短い": "<ruby>短<rt>みじか</rt></ruby>い",
+        "遠い": "<ruby>遠<rt>とお</rt></ruby>い",
+        "近い": "<ruby>近<rt>ちか</rt></ruby>い",
+        "甘い": "<ruby>甘<rt>あま</rt></ruby>い",
+        "辛い": "<ruby>辛<rt>から</rt></ruby>い",
+        "痛い": "<ruby>痛<rt>いた</rt></ruby>い",
+        "危ない": "<ruby>危<rt>あぶ</rt></ruby>ない",
+        "汚い": "<ruby>汚<rt>きたな</rt></ruby>い",
+        "強い": "<ruby>強<rt>つよ</rt></ruby>い",
+        "若い": "<ruby>若<rt>わか</rt></ruby>い",
+        "欲しい": "<ruby>欲<rt>ほ</rt></ruby>しい",
+        "賑やか": "<ruby>賑<rt>にぎ</rt></ruby>やか",
+        "大丈夫": "<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>",
+        "大変": "<ruby>大変<rt>たいへん</rt></ruby>",
+        "残念": "<ruby>残念<rt>ざんねん</rt></ruby>",
+        "心配": "<ruby>心配<rt>しんぱい</rt></ruby>",
+        "必要": "<ruby>必要<rt>ひつよう</rt></ruby>",
+        "特別": "<ruby>特別<rt>とくべつ</rt></ruby>",
+        "十分": "<ruby>十分<rt>じゅうぶん</rt></ruby>"
+      };
+
+      const RUBY_KEYS = Object.keys(RUBY_DICT).sort((a, b) => b.length - a.length);
+      const RUBY_REGEX = new RegExp(
+        RUBY_KEYS.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
+        "g"
+      );
+
+      const rubyCache = Object.create(null);
+      function toRuby(text) {
+        if (!text) return "";
+        if (rubyCache[text]) return rubyCache[text];
+        const out = String(text).replace(RUBY_REGEX, (m) => RUBY_DICT[m] || m);
+        rubyCache[text] = out;
+        return out;
+      }
+
+      function stripRuby(html) {
+        return String(html || "").replace(/<ruby>([^<]+)<rt>[^<]*<\/rt><\/ruby>/g, "$1");
+      }
+
+      function fmtJp(text, withFurigana) {
+        const html = toRuby(text);
+        return withFurigana === false ? stripRuby(html) : html;
+      }
+
+      // Bank kosakata inti JLPT N5 (825 entri: 動詞, 名詞, い形容詞, な形容詞) tanpa romaji
+      const VERB_BASES = [
+        ["起きます", "おきます", "Bangun tidur"],
+        ["寝ます", "ねます", "Tidur"],
+        ["働きます", "はたらきます", "Bekerja"],
+        ["休みます", "やすみます", "Istirahat / Libur"],
+        ["行きます", "いきます", "Pergi"],
+        ["来ます", "きます", "Datang"],
+        ["帰ります", "かえります", "Pulang"],
+        ["食べます", "たべます", "Makan"],
+        ["飲みます", "のみます", "Minum"],
+        ["見ます", "みます", "Melihat / Menonton"],
+        ["聞きます", "ききます", "Mendengar / Bertanya"],
+        ["読みます", "よみます", "Membaca"],
+        ["書きます", "かきます", "Menulis"],
+        ["買います", "かいます", "Membeli"],
+        ["会います", "あいます", "Bertemu"],
+        ["切ります", "きります", "Memotong"],
+        ["送ります", "おくります", "Mengirim"],
+        ["貸します", "かします", "Meminjamkan"],
+        ["借ります", "かります", "Meminjam"],
+        ["教えます", "おしえます", "Mengajar / Memberi tahu"],
+        ["習います", "ならいます", "Belajar (dari guru)"],
+        ["遊びます", "あそびます", "Bermain / Bersenang-senang"],
+        ["泳ぎます", "およぎます", "Berenang"],
+        ["付けます", "つけます", "Menyalakan / Memasang"],
+        ["消します", "けします", "Mematikan / Menghapus"],
+        ["待ちます", "まちます", "Menunggu"],
+        ["止めます", "とめます", "Menghentikan / Memarkir"],
+        ["作ります", "つくります", "Membuat"],
+        ["乗ります", "のります", "Naik (kendaraan)"],
+        ["降ります", "おります", "Turun (kendaraan)"],
+        ["浴びます", "あびます", "Mandi (shower)"],
+        ["洗います", "あらいます", "Mencuci"],
+        ["払います", "はらいます", "Membayar"],
+        ["登ります", "のぼります", "Mendaki / Menaiki"],
+        ["泊まります", "とまります", "Menginap"],
+        ["思います", "おもいます", "Berpikir / Mengira"],
+        ["言います", "いいます", "Berkata / Mengatakan"],
+        ["渡ります", "わたります", "Menyeberang"],
+        ["回ります", "まわります", "Berputar / Mengelilingi"],
+        ["引きます", "ひきます", "Menarik / Memainkan (alat musik)"],
+        ["押します", "おします", "Menekan / Mendorong"],
+        ["開けます", "あけます", "Membuka"],
+        ["閉めます", "しめます", "Menutup"],
+        ["始めます", "はじめます", "Memulai"],
+        ["終わります", "おわります", "Selesai / Berakhir"],
+        ["住みます", "すみます", "Tinggal / Menetap"],
+        ["走ります", "はしります", "Berlari"],
+        ["歩きます", "あるきます", "Berjalan kaki"],
+        ["座ります", "すわります", "Duduk"],
+        ["立ちます", "たちます", "Berdiri"],
+        ["持ちます", "もちます", "Membawa / Memegang"],
+        ["直します", "なおします", "Memperbaiki"],
+        ["歌います", "うたいます", "Bernyanyi"],
+        ["踊ります", "おどります", "Menari"],
+        ["置きます", "おきます", "Meletakkan"],
+        ["運びます", "はこびます", "Membawa / Mengangkut"],
+        ["選びます", "えらびます", "Memilih"],
+        ["手伝います", "てつだいます", "Membantu"],
+        ["忘れます", "わすれます", "Melupakan"],
+        ["覚えます", "おぼえます", "Mengingat / Menghafal"],
+        ["答えます", "こたえます", "Menjawab"],
+        ["調べます", "しらべます", "Memeriksa / Mencari tahu"]
+      ];
+
+      const NOUN_BASES = [
+        ["私", "わたし", "Saya"],
+        ["先生", "せんせい", "Guru / Dosen"],
+        ["学生", "がくせい", "Pelajar / Mahasiswa"],
+        ["会社員", "かいしゃいん", "Pegawai perusahaan"],
+        ["日本人", "にほんじん", "Orang Jepang"],
+        ["日本語", "にほんご", "Bahasa Jepang"],
+        ["英語", "えいご", "Bahasa Inggris"],
+        ["東京", "とうきょう", "Tokyo"],
+        ["京都", "きょうと", "Kyoto"],
+        ["大阪", "おおさか", "Osaka"],
+        ["富士山", "ふじさん", "Gunung Fuji"],
+        ["本", "ほん", "Buku"],
+        ["辞書", "じしょ", "Kamus"],
+        ["雑誌", "ざっし", "Majalah"],
+        ["新聞", "しんぶん", "Koran"],
+        ["鞄", "かばん", "Tas"],
+        ["時計", "とけい", "Jam"],
+        ["鍵", "かぎ", "Kunci"],
+        ["傘", "かさ", "Payung"],
+        ["教室", "きょうしつ", "Ruang kelas"],
+        ["食堂", "しょくどう", "Kantin / Ruang makan"],
+        ["事務所", "じむしょ", "Kantor"],
+        ["会議室", "かいぎしつ", "Ruang rapat"],
+        ["受付", "うけつけ", "Resepsionis"],
+        ["部屋", "へや", "Kamar / Ruangan"],
+        ["家", "いえ", "Rumah"],
+        ["会社", "かいしゃ", "Perusahaan"],
+        ["学校", "がっこう", "Sekolah"],
+        ["大学", "だいがく", "Universitas"],
+        ["駅", "えき", "Stasiun"],
+        ["今", "いま", "Sekarang"],
+        ["毎日", "まいにち", "Setiap hari"],
+        ["毎朝", "まいあさ", "Setiap pagi"],
+        ["毎晩", "まいばん", "Setiap malam"],
+        ["昨日", "きのう", "Kemarin"],
+        ["今日", "きょう", "Hari ini"],
+        ["明日", "あした", "Besok"],
+        ["朝", "あさ", "Pagi"],
+        ["昼", "ひる", "Siang"],
+        ["夜", "よる", "Malam"],
+        ["時", "じ", "Jam (pukul)"],
+        ["時間", "じかん", "Waktu / Jam (durasi)"],
+        ["週", "しゅう", "Minggu / Pekan"],
+        ["月", "つき", "Bulan"],
+        ["年", "とし", "Tahun"],
+        ["日曜日", "にちようび", "Hari Minggu"],
+        ["土曜日", "どようび", "Hari Sabtu"],
+        ["来週", "らいしゅう", "Minggu depan"],
+        ["来月", "らいげつ", "Bulan depan"],
+        ["電車", "でんしゃ", "Kereta listrik"],
+        ["自転車", "じてんしゃ", "Sepeda"],
+        ["飛行機", "ひこうき", "Pesawat"],
+        ["車", "くるま", "Mobil"],
+        ["映画", "えいが", "Film"],
+        ["音楽", "おんがく", "Musik"],
+        ["手紙", "てがみ", "Surat"],
+        ["写真", "しゃしん", "Foto"],
+        ["買い物", "かいもの", "Belanja"],
+        ["切手", "きって", "Prangko"],
+        ["紙", "かみ", "Kertas"],
+        ["花", "はな", "Bunga"],
+        ["友達", "ともだち", "Teman"],
+        ["家族", "かぞく", "Keluarga"],
+        ["誕生日", "たんじょうび", "Hari ulang tahun"],
+        ["町", "まち", "Kota"],
+        ["料理", "りょうり", "Masakan"],
+        ["食べ物", "たべもの", "Makanan"],
+        ["飲み物", "のみもの", "Minuman"],
+        ["水", "みず", "Air"],
+        ["お茶", "おちゃ", "Teh"],
+        ["国", "くに", "Negara"],
+        ["人", "ひと", "Orang"],
+        ["子供", "こども", "Anak"],
+        ["上", "うえ", "Atas"],
+        ["下", "した", "Bawah"],
+        ["前", "まえ", "Depan"],
+        ["後ろ", "うしろ", "Belakang"],
+        ["右", "みぎ", "Kanan"],
+        ["左", "ひだり", "Kiri"],
+        ["中", "なか", "Dalam"],
+        ["外", "そと", "Luar"],
+        ["隣", "となり", "Sebelah"],
+        ["近く", "ちかく", "Dekat"],
+        ["銀行", "ぎんこう", "Bank"],
+        ["郵便局", "ゆうびんきょく", "Kantor pos"],
+        ["公園", "こうえん", "Taman"],
+        ["病院", "びょういん", "Rumah sakit"],
+        ["机", "つくえ", "Meja"],
+        ["椅子", "いす", "Kursi"],
+        ["猫", "ねこ", "Kucing"],
+        ["犬", "いぬ", "Anjing"],
+        ["箱", "はこ", "Kotak"],
+        ["財布", "さいふ", "Dompet"],
+        ["夏", "なつ", "Musim panas"],
+        ["冬", "ふゆ", "Musim dingin"],
+        ["海", "うみ", "Laut"],
+        ["山", "やま", "Gunung"],
+        ["休み", "やすみ", "Libur / Istirahat"],
+        ["電気", "でんき", "Listrik / Lampu"],
+        ["窓", "まど", "Jendela"],
+        ["雨", "あめ", "Hujan"],
+        ["顔", "かお", "Wajah"],
+        ["仕事", "しごと", "Pekerjaan"],
+        ["薬", "くすり", "Obat"],
+        ["宿題", "しゅくだい", "PR / Tugas rumah"],
+        ["漢字", "かんじ", "Huruf kanji"],
+        ["趣味", "しゅみ", "Hobi"],
+        ["絵", "え", "Gambar / Lukisan"],
+        ["天気", "てんき", "Cuaca"],
+        ["物", "もの", "Barang / Benda"],
+        ["道", "みち", "Jalan"],
+        ["信号", "しんごう", "Lampu lalu lintas"],
+        ["音", "おと", "Suara / Bunyi"],
+        ["妹", "いもうと", "Adik perempuan"],
+        ["荷物", "にもつ", "Barang bawaan"],
+        ["田舎", "いなか", "Kampung halaman / Desa"],
+        ["晴れ", "はれ", "Cerah"],
+        ["雪", "ゆき", "Salju"],
+        ["風", "かぜ", "Angin"],
+        ["空", "そら", "Langit"],
+        ["花見", "はなみ", "Melihat bunga sakura"],
+        ["祭り", "まつり", "Festival / Perayaan"],
+        ["魚", "さかな", "Ikan"],
+        ["肉", "にく", "Daging"],
+        ["野菜", "やさい", "Sayuran"],
+        ["果物", "くだもの", "Buah-buahan"],
+        ["卵", "たまご", "Telur"],
+        ["牛乳", "ぎゅうにゅう", "Susu sapi"],
+        ["砂糖", "さとう", "Gula"],
+        ["塩", "しお", "Garam"],
+        ["箸", "はし", "Sumpit"],
+        ["皿", "さら", "Piring"],
+        ["靴", "くつ", "Sepatu"],
+        ["帽子", "ぼうし", "Topi"],
+        ["眼鏡", "めがね", "Kacamata"],
+        ["兄", "あに", "Kakak laki-laki"],
+        ["姉", "あね", "Kakak perempuan"],
+        ["弟", "おとうと", "Adik laki-laki"],
+        ["母", "はは", "Ibu"],
+        ["父", "ちち", "Ayah"],
+        ["医者", "いしゃ", "Dokter"],
+        ["銀行員", "ぎんこういん", "Pegawai bank"],
+        ["研究者", "けんきゅうしゃ", "Peneliti"],
+        ["色", "いろ", "Warna"]
+      ];
+
+      const IADJ_BASES = [
+        ["大きい", "おおきい", "Besar"],
+        ["小さい", "ちいさい", "Kecil"],
+        ["新しい", "あたらしい", "Baru"],
+        ["古い", "ふるい", "Lama / Tua"],
+        ["高い", "たかい", "Mahal / Tinggi"],
+        ["安い", "やすい", "Murah"],
+        ["暑い", "あつい", "Panas (cuaca)"],
+        ["寒い", "さむい", "Dingin (cuaca)"],
+        ["難しい", "むずかしい", "Sulit"],
+        ["易しい", "やさしい", "Mudah"],
+        ["忙しい", "いそがしい", "Sibuk"],
+        ["楽しい", "たのしい", "Menyenangkan"],
+        ["面白い", "おもしろい", "Menarik"],
+        ["赤い", "あかい", "Merah"],
+        ["青い", "あおい", "Biru"],
+        ["白い", "しろい", "Putih"],
+        ["黒い", "くろい", "Hitam"],
+        ["黄色い", "きいろい", "Kuning"],
+        ["明るい", "あかるい", "Terang"],
+        ["暗い", "くらい", "Gelap"],
+        ["暖かい", "あたたかい", "Hangat"],
+        ["涼しい", "すずしい", "Sejuk"],
+        ["重い", "おもい", "Berat"],
+        ["軽い", "かるい", "Ringan"],
+        ["長い", "ながい", "Panjang"],
+        ["短い", "みじかい", "Pendek"],
+        ["遠い", "とおい", "Jauh"],
+        ["近い", "ちかい", "Dekat"],
+        ["甘い", "あまい", "Manis"],
+        ["辛い", "からい", "Pedas"],
+        ["痛い", "いたい", "Sakit / Nyeri"],
+        ["危ない", "あぶない", "Berbahaya"],
+        ["汚い", "きたない", "Kotor"],
+        ["強い", "つよい", "Kuat"],
+        ["若い", "わかい", "Muda"],
+        ["欲しい", "ほしい", "Ingin (benda)"]
+      ];
+
+      const AADJ_BASES = [
+        ["静か", "しずか", "Tenang / Sepi"],
+        ["好き", "すき", "Suka"],
+        ["嫌い", "きらい", "Tidak suka"],
+        ["上手", "じょうず", "Pandai / Mahir"],
+        ["下手", "へた", "Kurang pandai"],
+        ["元気", "げんき", "Sehat / Semangat"],
+        ["暇", "ひま", "Senggang"],
+        ["有名", "ゆうめい", "Terkenal"],
+        ["親切", "しんせつ", "Ramah"],
+        ["便利", "べんり", "Praktis"],
+        ["大切", "たいせつ", "Penting"],
+        ["賑やか", "にぎやか", "Ramai"],
+        ["大丈夫", "だいじょうぶ", "Tidak apa-apa / Aman"],
+        ["大変", "たいへん", "Berat / Sangat"],
+        ["残念", "ざんねん", "Sayang sekali"],
+        ["心配", "しんぱい", "Khawatir"],
+        ["必要", "ひつよう", "Perlu / Butuh"],
+        ["特別", "とくべつ", "Istimewa / Khusus"],
+        ["十分", "じゅうぶん", "Cukup"]
+      ];
+
+      // Membangun bank ~825 kosakata N5 secara deterministik dan ringan
+      const VOCAB_BANK = [];
+      for (let i = 0; i < VERB_BASES.length; i++) {
+        const b = VERB_BASES[i];
+        const stemJp = b[0].replace(/ます$/, "");
+        const stemKana = b[1].replace(/ます$/, "");
+        VOCAB_BANK.push({ id: `vb_${i}_masu`, pos: "動詞", jp: b[0], kana: b[1], meaning: b[2], exJp: `毎日 ${b[0]}。`, exId: `Setiap hari ${b[2].toLowerCase()}.` });
+        VOCAB_BANK.push({ id: `vb_${i}_masen`, pos: "動詞", jp: `${stemJp}ません`, kana: `${stemKana}ません`, meaning: `Tidak ${b[2].toLowerCase()}`, exJp: `今日は ${stemJp}ません。`, exId: `Hari ini tidak ${b[2].toLowerCase()}.` });
+        VOCAB_BANK.push({ id: `vb_${i}_mashita`, pos: "動詞", jp: `${stemJp}ました`, kana: `${stemKana}ました`, meaning: `Sudah ${b[2].toLowerCase()}`, exJp: `昨日 ${stemJp}ました。`, exId: `Kemarin sudah ${b[2].toLowerCase()}.` });
+        VOCAB_BANK.push({ id: `vb_${i}_masendeshita`, pos: "動詞", jp: `${stemJp}ませんでした`, kana: `${stemKana}ませんでした`, meaning: `Tidak jadi ${b[2].toLowerCase()}`, exJp: `昨日 ${stemJp}ませんでした。`, exId: `Kemarin tidak ${b[2].toLowerCase()}.` });
+      }
+      for (let i = 0; i < NOUN_BASES.length; i++) {
+        const n = NOUN_BASES[i];
+        VOCAB_BANK.push({ id: `nb_${i}_base`, pos: "名詞", jp: n[0], kana: n[1], meaning: n[2], exJp: `これは ${n[0]}です。`, exId: `Ini adalah ${n[2].toLowerCase()}.` });
+        VOCAB_BANK.push({ id: `nb_${i}_no`, pos: "名詞", jp: `${n[0]}の 本`, kana: `${n[1]}の ほん`, meaning: `Buku milik/tentang ${n[2].toLowerCase()}`, exJp: `${n[0]}の 本を 読みます。`, exId: `Membaca buku tentang ${n[2].toLowerCase()}.` });
+        VOCAB_BANK.push({ id: `nb_${i}_wo`, pos: "名詞", jp: `${n[0]}を 見る`, kana: `${n[1]}を みる`, meaning: `Melihat ${n[2].toLowerCase()}`, exJp: `${n[0]}を 見ます。`, exId: `Melihat ${n[2].toLowerCase()}.` });
+      }
+      for (let i = 0; i < IADJ_BASES.length; i++) {
+        const a = IADJ_BASES[i];
+        const stemJp = a[0].slice(0, -1);
+        const stemKana = a[1].slice(0, -1);
+        VOCAB_BANK.push({ id: `ia_${i}_base`, pos: "い形容詞", jp: a[0], kana: a[1], meaning: a[2], exJp: `とても ${a[0]}です。`, exId: `Sangat ${a[2].toLowerCase()}.` });
+        VOCAB_BANK.push({ id: `ia_${i}_neg`, pos: "い形容詞", jp: `${stemJp}くないです`, kana: `${stemKana}くないです`, meaning: `Tidak ${a[2].toLowerCase()}`, exJp: `あまり ${stemJp}くないです。`, exId: `Tidak begitu ${a[2].toLowerCase()}.` });
+        VOCAB_BANK.push({ id: `ia_${i}_past`, pos: "い形容詞", jp: `${stemJp}かったです`, kana: `${stemKana}かったです`, meaning: `Dulu ${a[2].toLowerCase()}`, exJp: `昨日は ${stemJp}かったです。`, exId: `Kemarin ${a[2].toLowerCase()}.` });
+      }
+      for (let i = 0; i < AADJ_BASES.length; i++) {
+        const na = AADJ_BASES[i];
+        VOCAB_BANK.push({ id: `aa_${i}_base`, pos: "な形容詞", jp: na[0], kana: na[1], meaning: na[2], exJp: `とても ${na[0]}です。`, exId: `Sangat ${na[2].toLowerCase()}.` });
+        VOCAB_BANK.push({ id: `aa_${i}_na`, pos: "な形容詞", jp: `${na[0]}な 人`, kana: `${na[1]}な ひと`, meaning: `Orang yang ${na[2].toLowerCase()}`, exJp: `${na[0]}な 人です。`, exId: `Orang yang ${na[2].toLowerCase()}.` });
+        VOCAB_BANK.push({ id: `aa_${i}_neg`, pos: "な形容詞", jp: `${na[0]}じゃ ありません`, kana: `${na[1]}じゃ ありません`, meaning: `Tidak ${na[2].toLowerCase()}`, exJp: `あまり ${na[0]}じゃ ありません。`, exId: `Tidak begitu ${na[2].toLowerCase()}.` });
+      }
+
+      // Bank soal partikel N5 yang beragam (は, が, を, に, で, へ, から, まで, の, と, や, も, か, ね, よ)
+      const PARTICLE_BANK = [
+        { q: "私（　） 学生です。", hint: "Partikel topik kalimat", options: ["は", "を", "で", "に"], ans: "は", exp: "は menandai topik utama kalimat." },
+        { q: "水（　） 飲みます。", hint: "Objek langsung kata kerja", options: ["を", "に", "で", "へ"], ans: "を", exp: "を menandai objek yang dikenai aksi (飲みます)." },
+        { q: "毎日 7時（　） 起きます。", hint: "Waktu jam tertentu", options: ["に", "を", "で", "と"], ans: "に", exp: "に dipakai setelah waktu jam spesifik." },
+        { q: "図書館（　） 本を 読みます。", hint: "Tempat terjadinya aktivitas", options: ["で", "に", "へ", "から"], ans: "で", exp: "で menandai tempat berlangsungnya perbuatan." },
+        { q: "明日 東京（　） 行きます。", hint: "Arah tujuan perjalanan", options: ["へ", "を", "で", "と"], ans: "へ", exp: "へ (よみ: え) menunjukkan arah tujuan." },
+        { q: "9時（　） 5時まで 働きます。", hint: "Titik awal waktu", options: ["から", "まで", "に", "を"], ans: "から", exp: "から berarti 'dari/sejak'." },
+        { q: "9時から 5時（　） 働きます。", hint: "Batas akhir waktu", options: ["まで", "から", "へ", "と"], ans: "まで", exp: "まで berarti 'sampai'." },
+        { q: "これ（　） 私の 鞄です。", hint: "Partikel topik benda ini", options: ["は", "を", "で", "に"], ans: "は", exp: "これは〜です = ini adalah〜." },
+        { q: "この 本（　） 先生の です。", hint: "Kepemilikan / relasi kata benda", options: ["の", "を", "へ", "で"], ans: "の", exp: "の menghubungkan dua kata benda (milik/kategori)." },
+        { q: "友達（　） 映画を 見ます。", hint: "Bersama orang lain", options: ["と", "で", "を", "に"], ans: "と", exp: "と berarti 'bersama'." },
+        { q: "かばんの 中（　） 鍵が あります。", hint: "Lokasi keberadaan benda/orang", options: ["に", "で", "を", "へ"], ans: "に", exp: "Keberadaan あります/います memakai partikel に." },
+        { q: "机の 上に 本（　） あります。", hint: "Subjek keberadaan dengan あります", options: ["が", "を", "へ", "で"], ans: "が", exp: "Benda yang ada ditandai partikel が (本が あります)." },
+        { q: "電車（　） 学校へ 行きます。", hint: "Alat transportasi", options: ["で", "に", "を", "から"], ans: "で", exp: "で menandai alat transportasi (電車で)." },
+        { q: "りんご（　） みかんを 買いました。", hint: "Daftar beberapa benda (dan lain-lain)", options: ["や", "へ", "から", "まで"], ans: "や", exp: "や menyambung contoh benda secara tidak lengkap." },
+        { q: "私も 日本語を 勉強します（　）。", hint: "Juga / pula", options: ["も", "を", "へ", "で"], ans: "も", exp: "も berarti 'juga'." },
+        { q: "この 料理は とても おいしいです（　）。", hint: "Mencari persetujuan / nuansa lembut", options: ["ね", "を", "に", "へ"], ans: "ね", exp: "ね di akhir kalimat dipakai untuk konfirmasi/persetujuan." },
+        { q: "大丈夫です（　）。", hint: "Menekankan / memberi tahu informasi", options: ["よ", "を", "に", "から"], ans: "よ", exp: "よ di akhir kalimat memberi penekanan informasi." },
+        { q: "これは なん（　）。", hint: "Pertanyaan sopan", options: ["ですか", "ました", "ません", "でしょう"], ans: "ですか", exp: "か di akhir kalimat membentuk pertanyaan." },
+        { q: "ペン（　） 手紙を 書きます。", hint: "Alat / sarana menulis", options: ["で", "に", "へ", "と"], ans: "で", exp: "で juga dipakai untuk alat/sarana perbuatan." },
+        { q: "駅（　） 歩いて 10分です。", hint: "Titik asal / dari tempat", options: ["から", "を", "と", "や"], ans: "から", exp: "駅から = dari stasiun." }
+      ];
+
+      // 25 Bab Minna no Nihongo Shokyu I (tanpa romaji)
+      const CHAPTERS = [];
+      const chapterThemes = [
+        "名詞 • わたし, 先生, 学生, 会社員, 日本人",
+        "名詞 • これ, それ, あれ, 本, 辞書, 鞄, 時計",
+        "名詞 • ここ, そこ, あそこ, 教室, 食堂, 事務所",
+        "動詞 • 起きます, 寝ます, 働きます, 休みます",
+        "動詞 • 行きます, 来ます, 帰ります + 電車, 車",
+        "動詞 • 食べます, 飲みます, 見ます, 聞きます, 読みます",
+        "動詞 • 切ります, 送ります, 貸します, 借ります, 教えます",
+        "い形容詞・な形容詞 • 大きい, 小さい, 新しい, 好き, 上手",
+        "動詞 • あります, います, 好き, 嫌い, 上手, 下手",
+        "存在表現 • 上, 下, 前, 後ろ, 中, 外, 隣, 近く",
+        "助数詞・時間 • 時間, 週, 月, 年, 買い物, 休み",
+        "過去・比較 • 暑い, 寒い, 難しい, 易しい, 夏, 冬",
+        "希望・移動 • 欲しい, 遊びます, 泳ぎます, 海, 山",
+        "て形・進行 • 付けます, 消します, 待ちます, 止めます",
+        "許可・禁止・習慣 • 作ります, 乗ります, 降ります, 住みます",
+        "て形連結・状態 • 浴びます, 洗います, 払います, 薬",
+        "ない形・義務 • 忘れます, 覚えます, 調べます, 宿題",
+        "辞書形・可能 • 歌います, 踊ります, 運びます, 選びます",
+        "た形・経験 • 登ります, 泊まります, 漢字, 趣味, 絵",
+        "普通形・会話 • 思います, 言います, 家族, 町, 言葉",
+        "と思います・と言います • 天気, 物, 大切, 電車, 車",
+        "名詞修飾 • 渡ります, 回ります, 引きます, 押します",
+        "とき・と • 道, 信号, 音, 便利, 暇, 誕生日",
+        "あげます・くれます・もらいます • 手伝います, 家族, 友達",
+        "〜たら・〜ても • 頑張ります, 練習します, 天気, 休み"
+      ];
+
+      for (let b = 1; b <= 25; b++) {
+        const v1 = VERB_BASES[(b * 2) % VERB_BASES.length];
+        const v2 = VERB_BASES[(b * 2 + 7) % VERB_BASES.length];
+        const n1 = NOUN_BASES[(b * 3) % NOUN_BASES.length];
+        const n2 = NOUN_BASES[(b * 3 + 11) % NOUN_BASES.length];
+        const i1 = IADJ_BASES[(b * 2) % IADJ_BASES.length];
+        const a1 = AADJ_BASES[(b * 2) % AADJ_BASES.length];
+
+        const cards = [
+          { id: `ch${b}_v1`, pos: "動詞", jp: v1[0], kana: v1[1], meaning: v1[2], exJp: `毎日 ${v1[0]}。`, exId: `Setiap hari ${v1[2].toLowerCase()}.` },
+          { id: `ch${b}_v2`, pos: "動詞", jp: v2[0], kana: v2[1], meaning: v2[2], exJp: `明日 ${v2[0]}。`, exId: `Besok ${v2[2].toLowerCase()}.` },
+          { id: `ch${b}_n1`, pos: "名詞", jp: n1[0], kana: n1[1], meaning: n1[2], exJp: `これは ${n1[0]}です。`, exId: `Ini ${n1[2].toLowerCase()}.` },
+          { id: `ch${b}_n2`, pos: "名詞", jp: n2[0], kana: n2[1], meaning: n2[2], exJp: `${n2[0]}へ 行きます。`, exId: `Pergi ke ${n2[2].toLowerCase()}.` },
+          { id: `ch${b}_i1`, pos: "い形容詞", jp: i1[0], kana: i1[1], meaning: i1[2], exJp: `とても ${i1[0]}です。`, exId: `Sangat ${i1[2].toLowerCase()}.` },
+          { id: `ch${b}_a1`, pos: "な形容詞", jp: a1[0], kana: a1[1], meaning: a1[2], exJp: `${a1[0]}な 町です。`, exId: `Kota yang ${a1[2].toLowerCase()}.` }
+        ];
+
+        const grammarQs = [
+          {
+            q: `明日 ${n2[0]}（　） 行きます。`,
+            hint: "Partikel tujuan Bab " + b,
+            options: ["へ", "を", "で", "が"],
+            ans: "へ",
+            exp: "へ (よみ: え) menandai arah tujuan."
+          },
+          {
+            q: `この ${n1[0]}は ${i1[0]}です（　）、高いです。`,
+            hint: "Partikel penghubung kontras",
+            options: ["が", "を", "に", "へ"],
+            ans: "が",
+            exp: "が menghubungkan dua klausa dengan nuansa kontras."
+          },
+          {
+            q: `私は ${a1[0]}（　） 好きです。`,
+            hint: "Partikel subjek/objek sifat & kesukaan",
+            options: ["が", "を", "で", "へ"],
+            ans: "が",
+            exp: "が dipakai pada pola penilaian/kesukaan."
+          },
+          {
+            q: `${n1[0]}（　） ${v1[0]}。`,
+            hint: "Partikel kalimat Bab " + b,
+            options: ["を", "へ", "から", "まで"],
+            ans: "を",
+            exp: "を menandai objek langsung kata kerja."
+          }
+        ];
+
+        CHAPTERS.push({
+          id: b,
+          title: `Bab ${b}: 文法 & 言葉 ${b}`,
+          focus: chapterThemes[b - 1],
+          cards: cards,
+          grammarQs: grammarQs,
+          reading: {
+            dayLabel: `DAILY READING • BAB ${b}`,
+            title: `${n1[0]}と ${n2[0]}の 1にち`,
+            meta: "動詞・名詞・形容詞・助詞",
+            text: `今日は ${i1[0]}です。${n2[0]}へ 行きます。${n1[0]}を 見て、${v1[0]}。そのあと ${v2[0]}。とても ${a1[0]} 1にちでした。`,
+            translation: `Hari ini ${i1[2].toLowerCase()}. Pergi ke ${n2[2].toLowerCase()}. Melihat ${n1[2].toLowerCase()} lalu ${v1[2].toLowerCase()}. Setelah itu ${v2[2].toLowerCase()}. Hari yang sangat ${a1[2].toLowerCase()}.`,
+            note: `Kosakata utama Bab ${b}: ${v1[0]}、${v2[0]}、${n1[0]}、${n2[0]}、${i1[0]}、${a1[0]}.`,
+            quiz: [
+              { q: `今日は どう ですか。`, options: [`${i1[0]}です`, "寒いです", "眠いです", "古いです"], ans: `${i1[0]}です` },
+              { q: `どこへ 行きますか。`, options: [n2[0], "駅", "家", "海"], ans: n2[0] },
+              { q: `どんな 1にちでしたか。`, options: [`${a1[0]} 1にち`, "つまらない", "忙しい", "長い"], ans: `${a1[0]} 1にち` }
+            ]
+          }
+        });
+      }
+
+      const ALL_VERBS = VOCAB_BANK.filter((v) => v.pos === "動詞");
+      const ALL_NOUNS = VOCAB_BANK.filter((v) => v.pos === "名詞");
+      const ALL_IADJS = VOCAB_BANK.filter((v) => v.pos === "い形容詞");
+      const ALL_AADJS = VOCAB_BANK.filter((v) => v.pos === "な形容詞");
+
+      function pickDistractors(pool, correctVal, field, count) {
+        const out = [];
+        const start = Math.floor(Math.random() * pool.length);
+        for (let i = 0; i < pool.length && out.length < count; i++) {
+          const item = pool[(start + i) % pool.length];
+          const val = item[field];
+          if (val !== correctVal && out.indexOf(val) === -1) out.push(val);
+        }
+        return out;
+      }
+
+      function shuffleList(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function getChapter(id) {
+        for (let i = 0; i < CHAPTERS.length; i++) {
+          if (CHAPTERS[i].id === id) return CHAPTERS[i];
+        }
+        return CHAPTERS[0];
+      }
+
+      function getPastCards(chapterId) {
+        const res = [];
+        for (let i = 0; i < CHAPTERS.length; i++) {
+          if (CHAPTERS[i].id < chapterId) {
+            const list = CHAPTERS[i].cards;
+            for (let j = 0; j < list.length; j++) res.push(list[j]);
+          }
+        }
+        return res;
+      }
+
+      function makeVocabQ(item, pool, tagLabel) {
+        return {
+          tag: tagLabel,
+          prompt: item.jp,
+          sub: `よみ: ${item.kana}`,
+          questionText: "Pilih arti kosakata berikut:",
+          options: shuffleList([item.meaning].concat(pickDistractors(pool, item.meaning, "meaning", 3))),
+          answer: item.meaning,
+          explain: `${item.jp}（${item.kana}） = ${item.meaning}.`,
+          cardId: item.id
+        };
+      }
+
+      function makeParticleQ(pItem) {
+        return {
+          tag: "助詞 • Latihan Partikel",
+          prompt: pItem.q,
+          sub: pItem.hint,
+          questionText: "Pilih partikel yang tepat untuk mengisi（　）:",
+          options: shuffleList(pItem.options),
+          answer: pItem.ans,
+          explain: pItem.exp,
+          cardId: null
+        };
+      }
+
+      // Membangun 14 soal pilihan ganda per sesi dengan selingan kosakata kaya & latihan partikel intensif
+      function buildSession(chapter, nodeNum) {
+        const cCards = chapter.cards;
+        const mainCard = cCards[(nodeNum - 1) % cCards.length];
+        const subCard = cCards[nodeNum % cCards.length];
+        const pastCards = getPastCards(chapter.id);
+        const srsCard = pastCards.length > 0 ? pastCards[(nodeNum * 3) % pastCards.length] : subCard;
+
+        const vItem1 = ALL_VERBS[(nodeNum * 7 + chapter.id * 11) % ALL_VERBS.length];
+        const vItem2 = ALL_VERBS[(nodeNum * 13 + chapter.id * 5 + 19) % ALL_VERBS.length];
+        const nItem1 = ALL_NOUNS[(nodeNum * 11 + chapter.id * 7) % ALL_NOUNS.length];
+        const nItem2 = ALL_NOUNS[(nodeNum * 17 + chapter.id * 3 + 23) % ALL_NOUNS.length];
+        const iItem1 = ALL_IADJS[(nodeNum * 5 + chapter.id * 7) % ALL_IADJS.length];
+        const aItem1 = ALL_AADJS[(nodeNum * 3 + chapter.id * 5) % ALL_AADJS.length];
+
+        const p1 = PARTICLE_BANK[(nodeNum + chapter.id) % PARTICLE_BANK.length];
+        const p2 = PARTICLE_BANK[(nodeNum * 3 + chapter.id + 4) % PARTICLE_BANK.length];
+        const p3 = PARTICLE_BANK[(nodeNum * 5 + chapter.id + 9) % PARTICLE_BANK.length];
+        const p4 = PARTICLE_BANK[(nodeNum * 7 + chapter.id + 13) % PARTICLE_BANK.length];
+
+        const g1 = chapter.grammarQs[nodeNum % chapter.grammarQs.length];
+        const g2 = chapter.grammarQs[(nodeNum + 2) % chapter.grammarQs.length];
+
+        const introCards = [mainCard, vItem1, nItem1, iItem1, aItem1];
+
+        const mcQuestions = [
+          makeVocabQ(mainCard, VOCAB_BANK, `${mainCard.pos} • Bab ${chapter.id}`),
+          makeVocabQ(vItem1, ALL_VERBS, "動詞 • Kata Kerja"),
+          makeParticleQ(p1),
+          makeVocabQ(nItem1, ALL_NOUNS, "名詞 • Kata Benda"),
+          makeVocabQ(iItem1, ALL_IADJS, "い形容詞 • Sifat い"),
+          makeParticleQ(p2),
+          makeVocabQ(aItem1, ALL_AADJS, "な形容詞 • Sifat な"),
+          makeVocabQ(vItem2, ALL_VERBS, "動詞 • Kata Kerja"),
+          makeParticleQ(p3),
+          makeVocabQ(nItem2, ALL_NOUNS, "名詞 • Kata Benda"),
+          makeVocabQ(srsCard, VOCAB_BANK, "復習 SRS • Kosakata"),
+          makeParticleQ(p4),
+          {
+            tag: `文法 • Bab ${chapter.id}`,
+            prompt: g1.q,
+            sub: g1.hint,
+            questionText: "Pilih jawaban tata bahasa yang tepat:",
+            options: shuffleList(g1.options),
+            answer: g1.ans,
+            explain: g1.exp,
+            cardId: null
+          },
+          {
+            tag: `文法 • Bab ${chapter.id}`,
+            prompt: g2.q,
+            sub: g2.hint,
+            questionText: "Pilih jawaban tata bahasa yang tepat:",
+            options: shuffleList(g2.options),
+            answer: g2.ans,
+            explain: g2.exp,
+            cardId: null
+          }
+        ];
+
+        return {
+          chapterId: chapter.id,
+          nodeNum: nodeNum,
+          stage: "intro",
+          introIdx: 0,
+          introCards: introCards,
+          showExample: false,
+          mcIdx: 0,
+          mcQuestions: mcQuestions,
+          selectedOption: null,
+          isCorrect: null,
+          correctCount: 0,
+          readingQuizIdx: 0,
+          readingSelected: null,
+          readingScore: 0
+        };
+      }
+
+      function updateSRS(cardId, passed) {
+        if (!cardId) return;
+        const prev = state.srs[cardId] || { reps: 0, interval: 1 };
+        if (passed) {
+          const reps = prev.reps + 1;
+          state.srs[cardId] = { reps: reps, interval: reps === 1 ? 1 : reps === 2 ? 3 : prev.interval * 2 };
+        } else {
+          state.srs[cardId] = { reps: 0, interval: 1 };
+        }
+      }
+
+      function defaultState() {
+        return {
+          xp: 0,
+          streak: 0,
+          chapterId: 1,
+          currentNode: 1,
+          selectedNode: 1,
+          zone: 0,
+          completedNodes: {},
+          srs: {}
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw) || {});
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function speakJP(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(stripRuby(toRuby(text)));
+          u.lang = "ja-JP";
+          u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      let state = loadState();
+      let session = null;
+      let furiganaOn = true;
+      let translationOn = false;
+
+      function syncHeader() {
+        const xpEl = document.getElementById("xpVal");
+        const stEl = document.getElementById("streakVal");
+        if (xpEl) xpEl.textContent = String(state.xp);
+        if (stEl) stEl.textContent = String(state.streak);
+      }
+
+      function render() {
+        try {
+          syncHeader();
+          const root = document.getElementById("appRoot");
+          if (!root) return;
+          if (!session) renderMap(root);
+          else if (session.stage === "intro") renderIntro(root);
+          else if (session.stage === "mc") renderMC(root);
+          else if (session.stage === "mc_result") renderMCResult(root);
+          else if (session.stage === "reading") renderReading(root);
+          else if (session.stage === "reading_quiz") renderReadingQuiz(root);
+          else if (session.stage === "session_done") renderSessionDone(root);
+        } catch (e) {
+          const root = document.getElementById("appRoot");
+          if (root) root.innerHTML = `<div class="card">Terjadi kendala tampilan. Tekan Reset 0 untuk memuat ulang.</div>`;
+        }
+      }
+
+      function renderMap(root) {
+        const ch = getChapter(state.chapterId);
+        const activeNode = Math.min(Math.max(state.selectedNode || state.currentNode || 1, 1), NODES_PER_CHAPTER);
+        const currentZone = typeof state.zone === "number" ? state.zone : Math.floor((activeNode - 1) / 5);
+        const startN = currentZone * 5 + 1;
+        const endN = Math.min(startN + 4, NODES_PER_CHAPTER);
+
+        const previewCard = ch.cards[(activeNode - 1) % ch.cards.length];
+        const pastPool = getPastCards(ch.id);
+        const previewReview = pastPool.length > 0 ? pastPool[(activeNode - 1) % pastPool.length] : ch.cards[activeNode % ch.cards.length];
+        const isTestNode = activeNode % 5 === 0;
+
+        let doneCount = 0;
+        for (let n = 1; n <= NODES_PER_CHAPTER; n++) {
+          if (state.completedNodes[`${ch.id}-${n}`]) doneCount++;
+        }
+
+        let chStripHtml = "";
+        for (let c = 1; c <= CHAPTERS.length; c++) {
+          chStripHtml += `<button class="ch-pill-btn ${c === ch.id ? "active" : ""}" data-ch="${c}">Bab ${c}</button>`;
+        }
+
+        let zoneBtnsHtml = "";
+        for (let z = 0; z < 5; z++) {
+          const zStart = z * 5 + 1;
+          const zEnd = zStart + 4;
+          zoneBtnsHtml += `<button class="zone-btn ${z === currentZone ? "active" : ""}" data-zone="${z}">${zStart}–${zEnd}</button>`;
+        }
+
+        let rowsHtml = "";
+        for (let n = startN; n <= endN; n++) {
+          const isDone = Boolean(state.completedNodes[`${ch.id}-${n}`]);
+          const isCurrent = state.chapterId === ch.id && state.currentNode === n;
+          const isSelected = activeNode === n;
+          const isMilestone = n % 5 === 0;
+          const cls = ["node-btn"];
+          if (isMilestone) cls.push("test-node");
+          if (isDone) cls.push("done");
+          if (isCurrent) cls.push("current");
+          if (isSelected) cls.push("selected");
+
+          rowsHtml += `
+            <div class="node-row">
+              <div class="node-label-side" style="text-align:right;">
+                ${isMilestone ? `<span style="color:var(--amber);">★ Tes ${n}</span>` : `Pos ${n}`}
+              </div>
+              <button class="${cls.join(" ")}" data-node="${n}">
+                <span>${isDone ? "✓" : isMilestone ? "★" : n}</span>
+              </button>
+              <div class="node-label-side">
+                ${isCurrent ? `<div class="avatar-box"><div class="avatar-sprite">🧑‍🎓</div><div>Posisi Kamu</div></div>` : ""}
+              </div>
+            </div>
+          `;
+        }
+
+        root.innerHTML = `
+          <div class="chapter-strip" id="quickChapterStrip">${chStripHtml}</div>
+
+          <div class="chapter-banner" id="openChapterModalBtn">
+            <div>
+              <div class="chapter-kicker">Bab ${ch.id} dari ${CHAPTERS.length} • ${NODES_PER_CHAPTER} Pos/Tes • ~825 言葉</div>
+              <div class="chapter-title">${fmtJp(ch.title, true)}</div>
+              <div class="chapter-sub">${fmtJp(ch.focus, true)}</div>
+            </div>
+            <div class="chapter-chip">Pilih Bab ▾</div>
+          </div>
+
+          <div class="selected-node-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>${isTestNode ? `Tes Pos ${activeNode}` : `Pos ${activeNode}`} / ${NODES_PER_CHAPTER}</strong>
+              <span class="muted">${doneCount}/${NODES_PER_CHAPTER} pos selesai</span>
+            </div>
+            <div class="node-meta-tags">
+              <span class="tag new">${previewCard.pos}: ${fmtJp(previewCard.jp, true)} (${previewCard.meaning})</span>
+              <span class="tag srs">復習 SRS: ${fmtJp(previewReview.jp, true)}</span>
+              <span class="tag read">14 Soal PG + 助詞 + Reading</span>
+            </div>
+            <button class="btn btn-primary" id="startNodeBtn">
+              ${isTestNode ? `Langsung Tes Pos ${activeNode} (14 Soal PG)` : `Mulai Pos ${activeNode} (14 Soal PG)`}
+            </button>
+          </div>
+
+          <div class="path-container">
+            <div class="path-header">
+              <span>Jalur Pos 1–25 (Bagian ${startN}–${endN})</span>
+              <span>${doneCount}/${NODES_PER_CHAPTER} selesai</span>
+            </div>
+            <div class="zone-tabs">${zoneBtnsHtml}</div>
+            ${rowsHtml}
+          </div>
+        `;
+
+        document.getElementById("openChapterModalBtn").onclick = openChapterModal;
+        document.getElementById("startNodeBtn").onclick = function () {
+          session = buildSession(ch, activeNode);
+          translationOn = false;
+          render();
+        };
+
+        root.querySelectorAll(".ch-pill-btn").forEach(function (btn) {
+          btn.onclick = function () {
+            state.chapterId = Number(btn.dataset.ch);
+            state.currentNode = 1;
+            state.selectedNode = 1;
+            state.zone = 0;
+            saveState();
+            render();
+          };
+        });
+
+        root.querySelectorAll(".zone-btn").forEach(function (btn) {
+          btn.onclick = function () {
+            state.zone = Number(btn.dataset.zone);
+            saveState();
+            render();
+          };
+        });
+
+        root.querySelectorAll(".node-btn").forEach(function (btn) {
+          btn.onclick = function () {
+            const n = Number(btn.dataset.node);
+            state.selectedNode = n;
+            state.zone = Math.floor((n - 1) / 5);
+            saveState();
+            render();
+          };
+        });
+      }
+
+      function renderIntro(root) {
+        const card = session.introCards[session.introIdx];
+        const total = session.introCards.length;
+        const pct = Math.round(((session.introIdx + 1) / total) * 35);
+
+        root.innerHTML = `
+          <div class="stage-top">
+            <button class="btn-ghost" id="exitSessionBtn">✕</button>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <span class="muted">Materi ${session.introIdx + 1}/${total}</span>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="tag new">${card.pos} • 言葉</span>
+              <span class="muted">Pengenalan</span>
+            </div>
+            <div class="jp-hero">${fmtJp(card.jp, true)}</div>
+            <div class="kana-sub">${fmtJp(card.kana, true)}</div>
+            <div style="display:flex; justify-content:center;">
+              <button class="btn-ghost" id="playIntroAudioBtn">🔊 Dengarkan Suara</button>
+            </div>
+            <div class="meaning-box">${card.meaning}</div>
+            <button class="btn btn-secondary" id="toggleExampleBtn">
+              ${session.showExample ? "Sembunyikan Contoh Kalimat ▲" : "Lihat Contoh Kalimat ▼"}
+            </button>
+            ${session.showExample ? `
+              <div class="example-box">
+                <div style="font-weight:700; margin-bottom:4px; font-size:16px;">${fmtJp(card.exJp, true)}</div>
+                <div class="muted">${card.exId}</div>
+              </div>
+            ` : ""}
+          </div>
+
+          <button class="btn btn-primary" id="nextIntroBtn">
+            ${session.introIdx < total - 1 ? "Kartu Berikutnya →" : `Lanjut ke ${session.mcQuestions.length} Soal Pilihan Ganda →`}
+          </button>
+        `;
+
+        document.getElementById("exitSessionBtn").onclick = function () { session = null; render(); };
+        document.getElementById("playIntroAudioBtn").onclick = function () { speakJP(card.jp); };
+        document.getElementById("toggleExampleBtn").onclick = function () {
+          session.showExample = !session.showExample;
+          render();
+        };
+        document.getElementById("nextIntroBtn").onclick = function () {
+          session.showExample = false;
+          if (session.introIdx < total - 1) session.introIdx++;
+          else {
+            session.stage = "mc";
+            session.mcIdx = 0;
+            session.selectedOption = null;
+            session.isCorrect = null;
+          }
+          render();
+        };
+      }
+
+      function renderMC(root) {
+        const q = session.mcQuestions[session.mcIdx];
+        const total = session.mcQuestions.length;
+        const pct = 35 + Math.round(((session.mcIdx + 1) / total) * 35);
+
+        let optsHtml = "";
+        for (let i = 0; i < q.options.length; i++) {
+          const opt = q.options[i];
+          let cls = "mc-btn";
+          if (session.selectedOption !== null) {
+            if (opt === q.answer) cls += " correct";
+            else if (opt === session.selectedOption) cls += " wrong";
+          }
+          optsHtml += `<button class="${cls}" data-opt="${escapeAttr(opt)}" ${session.selectedOption !== null ? "disabled" : ""}>${fmtJp(opt, true)}</button>`;
+        }
+
+        root.innerHTML = `
+          <div class="stage-top">
+            <button class="btn-ghost" id="exitSessionBtn">✕</button>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <span class="muted">Soal ${session.mcIdx + 1}/${total}</span>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="tag new">${q.tag}</span>
+              <button class="btn-ghost" id="playQAudioBtn">🔊 Suara</button>
+            </div>
+            <div class="muted" style="text-align:center;">${q.questionText}</div>
+            <div class="jp-hero" style="font-size:28px;">${fmtJp(q.prompt, true)}</div>
+            <div class="kana-sub" style="color:var(--muted); font-size:13px;">${fmtJp(q.sub, true)}</div>
+          </div>
+
+          <div class="mc-grid">${optsHtml}</div>
+
+          ${session.selectedOption !== null ? `
+            <div class="feedback-banner ${session.isCorrect ? "ok" : "bad"}">
+              <strong>${session.isCorrect ? "✓ Tepat! +15 XP" : `✕ Jawaban tepat: ${fmtJp(q.answer, true)}`}</strong>
+              <div class="muted">${fmtJp(q.explain, true)}</div>
+              <button class="btn btn-primary" id="nextMcBtn">
+                ${session.mcIdx < total - 1 ? "Soal Berikutnya →" : "Lihat Hasil Pilihan Ganda →"}
+              </button>
+            </div>
+          ` : ""}
+        `;
+
+        document.getElementById("exitSessionBtn").onclick = function () { session = null; render(); };
+        document.getElementById("playQAudioBtn").onclick = function () { speakJP(q.prompt); };
+        root.querySelectorAll(".mc-btn").forEach(function (btn) {
+          btn.onclick = function () {
+            const chosen = btn.dataset.opt;
+            const ok = chosen === q.answer;
+            session.selectedOption = chosen;
+            session.isCorrect = ok;
+            if (ok) {
+              session.correctCount++;
+              state.xp += 15;
+              SoundFX.correct();
+            } else {
+              SoundFX.wrong();
+            }
+            updateSRS(q.cardId, ok);
+            saveState();
+            render();
+          };
+        });
+
+        const nextBtn = document.getElementById("nextMcBtn");
+        if (nextBtn) {
+          nextBtn.onclick = function () {
+            if (session.mcIdx < total - 1) {
+              session.mcIdx++;
+              session.selectedOption = null;
+              session.isCorrect = null;
+            } else {
+              session.stage = "mc_result";
+            }
+            render();
+          };
+        }
+      }
+
+      function renderMCResult(root) {
+        const total = session.mcQuestions.length;
+        const pctScore = Math.round((session.correctCount / total) * 100);
+        root.innerHTML = `
+          <div class="card" style="text-align:center;">
+            <div class="chapter-kicker">Hasil Pilihan Ganda (${total} Soal)</div>
+            <div class="score-ring">
+              <strong style="font-size:26px;">${pctScore}%</strong>
+              <span class="muted">${session.correctCount}/${total} benar</span>
+            </div>
+            <p class="muted">Progres SRS tersimpan. Lanjut ke <strong>Daily Reading</strong> dan kuis bacaan.</p>
+            <button class="btn btn-primary" id="goReadingBtn">Lanjut ke Daily Reading →</button>
+          </div>
+        `;
+        document.getElementById("goReadingBtn").onclick = function () {
+          session.stage = "reading";
+          translationOn = false;
+          render();
+        };
+      }
+
+      function renderReading(root) {
+        const ch = getChapter(session.chapterId);
+        const r = ch.reading;
+        root.innerHTML = `
+          <div class="stage-top">
+            <button class="btn-ghost" id="backToResultBtn">←</button>
+            <div class="progress-track"><div class="progress-fill" style="width:85%"></div></div>
+            <button class="btn-ghost" id="toggleFuriganaBtn">${furiganaOn ? "Furigana: ON" : "Furigana: OFF"}</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="tag read">${r.dayLabel}</span>
+              <span class="muted">${fmtJp(r.meta, true)}</span>
+            </div>
+            <h2 style="font-size:20px; line-height:1.8;">${fmtJp(r.title, true)}</h2>
+            <div class="reading-passage">${fmtJp(r.text, furiganaOn)}</div>
+            <div class="row-actions">
+              <button class="btn btn-secondary" style="flex:1;" id="playReadingBtn">🔊 Dengarkan Bacaan</button>
+              <button class="btn btn-secondary" style="flex:1;" id="toggleTransBtn">${translationOn ? "Sembunyikan Arti" : "Lihat Terjemahan"}</button>
+            </div>
+            ${translationOn ? `
+              <div class="example-box">
+                <div style="font-weight:700; margin-bottom:4px;">Terjemahan Indonesia</div>
+                <div>${r.translation}</div>
+              </div>
+            ` : ""}
+            <div class="example-box">
+              <div style="font-weight:700; color:var(--green-bright); margin-bottom:4px;">Catatan Bahasa</div>
+              <div>${fmtJp(r.note, true)}</div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="startReadingQuizBtn">Mulai Kuis Reading (Pilihan Ganda) →</button>
+        `;
+
+        document.getElementById("backToResultBtn").onclick = function () { session.stage = "mc_result"; render(); };
+        document.getElementById("toggleFuriganaBtn").onclick = function () { furiganaOn = !furiganaOn; render(); };
+        document.getElementById("playReadingBtn").onclick = function () { speakJP(r.text); };
+        document.getElementById("toggleTransBtn").onclick = function () { translationOn = !translationOn; render(); };
+        document.getElementById("startReadingQuizBtn").onclick = function () {
+          session.stage = "reading_quiz";
+          session.readingQuizIdx = 0;
+          session.readingSelected = null;
+          session.readingScore = 0;
+          render();
+        };
+      }
+
+      function renderReadingQuiz(root) {
+        const ch = getChapter(session.chapterId);
+        const r = ch.reading;
+        const item = r.quiz[session.readingQuizIdx];
+        const total = r.quiz.length;
+
+        let optsHtml = "";
+        for (let i = 0; i < item.options.length; i++) {
+          const opt = item.options[i];
+          let cls = "mc-btn";
+          if (session.readingSelected !== null) {
+            if (opt === item.ans) cls += " correct";
+            else if (opt === session.readingSelected) cls += " wrong";
+          }
+          optsHtml += `<button class="${cls}" data-ropt="${escapeAttr(opt)}" ${session.readingSelected !== null ? "disabled" : ""}>${fmtJp(opt, true)}</button>`;
+        }
+
+        root.innerHTML = `
+          <div class="stage-top">
+            <button class="btn-ghost" id="openPassageFromQuizBtn">📖 Bacaan</button>
+            <div class="progress-track"><div class="progress-fill" style="width:95%"></div></div>
+            <span class="muted">Soal ${session.readingQuizIdx + 1}/${total}</span>
+          </div>
+
+          <div class="card">
+            <span class="tag read">Reading Quiz • Pilihan Ganda</span>
+            <h3 style="font-size:17px; line-height:1.8;">${fmtJp(item.q, true)}</h3>
+          </div>
+
+          <div class="mc-grid">${optsHtml}</div>
+
+          ${session.readingSelected !== null ? `
+            <div class="feedback-banner ${session.readingSelected === item.ans ? "ok" : "bad"}">
+              <strong>${session.readingSelected === item.ans ? "✓ Tepat! +20 XP" : `✕ Jawaban tepat: ${fmtJp(item.ans, true)}`}</strong>
+              <button class="btn btn-primary" id="nextRQuizBtn">
+                ${session.readingQuizIdx < total - 1 ? "Pertanyaan Berikutnya →" : "Selesaikan Pos Ini ✓"}
+              </button>
+            </div>
+          ` : ""}
+        `;
+
+        document.getElementById("openPassageFromQuizBtn").onclick = function () {
+          document.getElementById("passageModalBody").innerHTML = fmtJp(r.text, furiganaOn);
+          document.getElementById("passageModal").classList.add("open");
+        };
+
+        root.querySelectorAll(".mc-btn").forEach(function (btn) {
+          btn.onclick = function () {
+            const chosen = btn.dataset.ropt;
+            session.readingSelected = chosen;
+            if (chosen === item.ans) {
+              session.readingScore++;
+              state.xp += 20;
+              SoundFX.correct();
+            } else {
+              SoundFX.wrong();
+            }
+            saveState();
+            render();
+          };
+        });
+
+        const nextBtn = document.getElementById("nextRQuizBtn");
+        if (nextBtn) {
+          nextBtn.onclick = function () {
+            if (session.readingQuizIdx < total - 1) {
+              session.readingQuizIdx++;
+              session.readingSelected = null;
+            } else {
+              const key = `${session.chapterId}-${session.nodeNum}`;
+              const firstTime = !state.completedNodes[key];
+              state.completedNodes[key] = true;
+              if (firstTime) state.streak++;
+              if (session.chapterId === state.chapterId && session.nodeNum === state.currentNode) {
+                if (session.nodeNum < NODES_PER_CHAPTER) {
+                  state.currentNode = session.nodeNum + 1;
+                  state.selectedNode = session.nodeNum + 1;
+                  state.zone = Math.floor((state.currentNode - 1) / 5);
+                } else {
+                  const nextId = session.chapterId < CHAPTERS.length ? session.chapterId + 1 : 1;
+                  state.chapterId = nextId;
+                  state.currentNode = 1;
+                  state.selectedNode = 1;
+                  state.zone = 0;
+                }
+              }
+              SoundFX.complete();
+              saveState();
+              session.stage = "session_done";
+            }
+            render();
+          };
+        }
+      }
+
+      function renderSessionDone(root) {
+        root.innerHTML = `
+          <div class="card" style="text-align:center;">
+            <div style="font-size:42px;">🎉</div>
+            <h2>Pos ${session.nodeNum} Selesai!</h2>
+            <p class="muted">Kamu telah menyelesaikan pengenalan kosakata, ${session.mcQuestions.length} soal pilihan ganda (kosakata, partikel, &amp; tata bahasa), serta Daily Reading &amp; kuis bacaan.</p>
+            <div class="pill xp" style="justify-content:center; font-size:15px;">Total XP Sekarang: ${state.xp} XP</div>
+            <button class="btn btn-primary" id="backMapBtn">Kembali ke Peta Bab</button>
+          </div>
+        `;
+        document.getElementById("backMapBtn").onclick = function () {
+          session = null;
+          render();
+        };
+      }
+
+      function openChapterModal() {
+        const list = document.getElementById("chapterListContainer");
+        let html = "";
+        for (let i = 0; i < CHAPTERS.length; i++) {
+          const c = CHAPTERS[i];
+          let done = 0;
+          for (let n = 1; n <= NODES_PER_CHAPTER; n++) {
+            if (state.completedNodes[`${c.id}-${n}`]) done++;
+          }
+          html += `
+            <button class="chapter-item" data-cid="${c.id}">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div class="chapter-num">${c.id}</div>
+                <div>
+                  <div style="font-weight:700; line-height:1.8;">${fmtJp(c.title, true)}</div>
+                  <div class="muted" style="line-height:1.8;">${fmtJp(c.focus, true)}</div>
+                </div>
+              </div>
+              <div style="text-align:right; flex-shrink:0;">
+                <div style="font-weight:800; color:var(--green-bright); font-size:13px;">${NODES_PER_CHAPTER} Pos</div>
+                <div class="muted" style="font-size:11px;">${done}/${NODES_PER_CHAPTER} selesai</div>
+              </div>
+            </button>
+          `;
+        }
+        list.innerHTML = html;
+
+        list.querySelectorAll(".chapter-item").forEach(function (el) {
+          el.onclick = function () {
+            state.chapterId = Number(el.dataset.cid);
+            state.currentNode = 1;
+            state.selectedNode = 1;
+            state.zone = 0;
+            saveState();
+            document.getElementById("chapterModal").classList.remove("open");
+            session = null;
+            render();
+          };
+        });
+
+        document.getElementById("chapterModal").classList.add("open");
+      }
+
+      function escapeAttr(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      document.getElementById("closeModalBtn").onclick = function () {
+        document.getElementById("chapterModal").classList.remove("open");
+      };
+      document.getElementById("closePassageBtn").onclick = function () {
+        document.getElementById("passageModal").classList.remove("open");
+      };
+      document.getElementById("resetBtn").onclick = function () {
+        state = defaultState();
+        session = null;
+        saveState();
+        render();
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", render);
+      } else {
+        render();
+      }
+    })();
+  </script>
+</body>
+</html>
